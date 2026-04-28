@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Pong - Liceo Classico Edition</title>
+    <style>
+        body {
+            background-color: #0d0d1a;
+            color: #00f2ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h1 {
+            text-shadow: 0 0 10px #00f2ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        canvas {
+            border: 4px solid #00f2ff;
+            box-shadow: 0 0 20px #00f2ff, inset 0 0 10px #00f2ff;
+            background-color: #000;
+            cursor: none;
+        }
+
+        .instructions {
+            margin-top: 15px;
+            color: #ff00ff;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>NEON PONG</h1>
+    <canvas id="pongCanvas" width="800" height="400"></canvas>
+    <div class="instructions">Muovi il mouse per controllare la racchetta sinistra</div>
+
+    <script>
+        const canvas = document.getElementById("pongCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Configurazione Oggetti
+        const ball = {
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            radius: 10,
+            speed: 5,
+            velocityX: 5,
+            velocityY: 5,
+            color: "#ff00ff"
+        };
+
+        const user = {
+            x: 0,
+            y: canvas.height / 2 - 50,
+            width: 15,
+            height: 100,
+            score: 0,
+            color: "#00f2ff"
+        };
+
+        const com = {
+            x: canvas.width - 15,
+            y: canvas.height / 2 - 50,
+            width: 15,
+            height: 100,
+            score: 0,
+            color: "#00f2ff"
+        };
+
+        // Input Mouse
+        canvas.addEventListener("mousemove", (evt) => {
+            let rect = canvas.getBoundingClientRect();
+            user.y = evt.clientY - rect.top - user.height / 2;
+        });
+
+        // Funzioni di Disegno
+        function drawRect(x, y, w, h, color) {
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = color;
+            ctx.fillRect(x, y, w, h);
+            ctx.shadowBlur = 0; // Reset per non appesantire
+        }
+
+        function drawCircle(x, y, r, color) {
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = color;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2, false);
+            ctx.closePath();
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        function drawText(text, x, y, color) {
+            ctx.fillStyle = color;
+            ctx.font = "45px Arial";
+            ctx.fillText(text, x, y);
+        }
+
+        function resetBall() {
+            ball.x = canvas.width / 2;
+            ball.y = canvas.height / 2;
+            ball.velocityX = -ball.velocityX;
+            ball.speed = 5;
+        }
+
+        // Collisione
+        function collision(b, p) {<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Pong - Liceo Classico Edition</title>
+    <style>
+        body {
+            background-color: #0d0d1a;
+            color: #00f2ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h1 {
+            text-shadow: 0 0 10px #00f2ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        canvas {
+            border: 4px solid #00f2ff;
+            box-shadow: 0 0 20px #00f2ff, inset 0 0 10px #00f2ff;
+            background-color: #000;
+            cursor: none;
+        }
+
+        .instructions {
+            margin-top: 15px;
+            color: #ff00ff;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>NEON PONG</h1>
+    <canvas id="pongCanvas" width="800" height="400"></canvas>
+    <div class="instructions">Muovi il mouse per controllare la racchetta sinistra</div>
+
+    <script>
+        const canvas = document.getElementById("pongCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Configurazione Oggetti
+        const ball = {
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            radius: 10,
+            speed: 5,
+            velocityX: 5,
+            velocityY: 5,
+            color: "#ff00ff"
+        };
+
+        const user = {
+            x: 0,
+            y: canvas.height / 2 - 50,
+            width: 15,
+            height: 100,
+            score: 0,
+            color: "#00f2ff"
+        };
+
+        const com = {
+            x: canvas.width - 15,
+            y: canvas.height / 2 - 50,
+            width: 15,
+            height: 100,
+            score: 0,
+            color: "#00f2ff"
+        };
+
+        // Input Mouse
+        canvas.addEventListener("mousemove", (evt) => {
+            let rect = canvas.getBoundingClientRect();
+            user.y = evt.clientY - rect.top - user.height / 2;
+        });
+
+        // Funzioni di Disegno
+        function drawRect(x, y, w, h, color) {
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = color;
+            ctx.fillRect(x, y, w, h);
+            ctx.shadowBlur = 0; // Reset per non appesantire
+        }
+
+        function drawCircle(x, y, r, color) {
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = color;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2, false);
+            ctx.closePath();
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        function drawText(text, x, y, color) {
+            ctx.fillStyle = color;
+            ctx.font = "45px Arial";
+            ctx.fillText(text, x, y);
+        }
+
+        function resetBall() {
+            ball.x = canvas.width / 2;
+            ball.y = canvas.height / 2;
+            ball.velocityX = -ball.velocityX;
+            ball.speed = 5;
+        }
+
+        // Collisione
+        function collision(b, p) {<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Pong - Liceo Classico Edition</title>
+    <style>
+        body {
+            background-color: #0d0d1a;
+            color: #00f2ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h1 {
+            text-shadow: 0 0 10px #00f2ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        canvas {
+            border: 4px solid #00f2ff;
+            box-shadow: 0 0 20px #00f2ff, inset 0 0 10px #00f2ff;
+            background-color: #000;
+            cursor: none;
+        }
+
+        .instructions {
+            margin-top: 15px;
+            color: #ff00ff;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>NEON PONG</h1>
+    <canvas id="pongCanvas" width="800" height="400"></canvas>
+    <div class="instructions">Muovi il mouse per controllare la racchetta sinistra</div>
+
+    <script>
+        const canvas = document.getElementById("pongCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Configurazione Oggetti
+        const ball = {
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            radius: 10,
+            speed: 5,
+            velocityX: 5,
+            velocityY: 5,
+            color: "#ff00ff"
+        };
+
+        const user = {
+            x: 0,
+            y: canvas.height / 2 - 50,
+            width: 15,
+            height: 100,
+            score: 0,
+            color: "#00f2ff"
+        };
+
+        const com = {
+            x: canvas.width - 15,
+            y: canvas.height / 2 - 50,
+            width: 15,
+            height: 100,
+            score: 0,
+            color: "#00f2ff"
+        };
+
+        // Input Mouse
+        canvas.addEventListener("mousemove", (evt) => {
+            let rect = canvas.getBoundingClientRect();
+            user.y = evt.clientY - rect.top - user.height / 2;
+        });
+
+        // Funzioni di Disegno
+        function drawRect(x, y, w, h, color) {
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = color;
+            ctx.fillRect(x, y, w, h);
+            ctx.shadowBlur = 0; // Reset per non appesantire
+        }
+
+        function drawCircle(x, y, r, color) {
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = color;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2, false);
+            ctx.closePath();
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        function drawText(text, x, y, color) {
+            ctx.fillStyle = color;
+            ctx.font = "45px Arial";
+            ctx.fillText(text, x, y);
+        }
+
+        function resetBall() {
+            ball.x = canvas.width / 2;
+            ball.y = canvas.height / 2;
+            ball.velocityX = -ball.velocityX;
+            ball.speed = 5;
+        }
+
+        // Collisione
+        function collision(b, p) {<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Pong - Liceo Classico Edition</title>
+    <style>
+        body {
+            background-color: #0d0d1a;
+            color: #00f2ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h1 {
+            text-shadow: 0 0 10px #00f2ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        canvas {
+            border: 4px solid #00f2ff;
+            box-shadow: 0 0 20px #00f2ff, inset 0 0 10px #00f2ff;
+            background-color: #000;
+            cursor: none;
+        }
+
+        .instructions {
+            margin-top: 15px;
+            color: #ff00ff;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>NEON PONG</h1>
+    <canvas id="pongCanvas" width="800" height="400"></canvas>
+    <div class="instructions">Muovi il mouse per controllare la racchetta sinistra</div>
+
+    <script>
+        const canvas = document.getElementById("pongCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Configurazione Oggetti
+        const ball = {
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            radius: 10,
+            speed: 5,
+            velocityX: 5,
+            velocityY: 5,
+            color: "#ff00ff"
+        };
+
+        const user = {
+            x: 0,
+            y: canvas.height / 2 - 50,
+            width: 15,
+            height: 100,
+            score: 0,
+            color: "#00f2ff"
+        };
+
+        const com = {
+            x: canvas.width - 15,
+            y: canvas.height / 2 - 50,
+            width: 15,
+            height: 100,
+            score: 0,
+            color: "#00f2ff"
+        };
+
+        // Input Mouse
+        canvas.addEventListener("mousemove", (evt) => {
+            let rect = canvas.getBoundingClientRect();
+            user.y = evt.clientY - rect.top - user.height / 2;
+        });
+
+        // Funzioni di Disegno
+        function drawRect(x, y, w, h, color) {
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = color;
+            ctx.fillRect(x, y, w, h);
+            ctx.shadowBlur = 0; // Reset per non appesantire
+        }
+
+        function drawCircle(x, y, r, color) {
+            ctx.fillStyle = color;
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = color;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2, false);
+            ctx.closePath();
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        function drawText(text, x, y, color) {
+            ctx.fillStyle = color;
+            ctx.font = "45px Arial";
+            ctx.fillText(text, x, y);
+        }
+
+        function resetBall() {
+            ball.x = canvas.width / 2;
+            ball.y = canvas.height / 2;
+            ball.velocityX = -ball.velocityX;
+            ball.speed = 5;
+        }
+
+        // Collisione
+        function collision(b, p) {
